@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trabalho Final de frontEnd</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Manage and browse a clothing store catalog with add, edit, delete features. All operations happen instantly without page reloads.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Trabalho Final de frontEnd">
+  <meta property="og:description" content="Manage and browse a clothing store catalog with add, edit, delete features.">
+  <style>
+    /* ESTRUTURAL: so layout (display, grid, flex, posicao, tamanhos, espacamentos, responsivo) */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    /* CLASSE QUE ESCONDE ELEMENTOS (use classList.toggle('oculto')) */
+    .oculto { display: none !important; }
+    .container { max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+    .titulo { margin: 0; }
+    /* HEADER */
+    .header { position: sticky; top: 0; z-index: 40; }
+    .header .container { height: 72px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo-icone { width: 36px; height: 36px; display: grid; place-items: center; }
+    .nav { display: none; align-items: center; gap: 32px; }
+    .nav .btn-destaque { padding: 10px 16px; }
+    /* HERO */
+    .hero { position: relative; overflow: hidden; scroll-margin-top: 72px; }
+    .hero .container { position: relative; z-index: 1; padding-top: 56px; }
+    .hero-v { position: absolute; right: -2%; top: 5%; }
+    .hero-etiqueta { display: flex; align-items: center; gap: 16px; }
+    .hero-linha { width: 56px; height: 1px; }
+    .hero-corpo { display: flex; flex-direction: column; gap: 40px; margin-top: 32px; }
+    .hero-titulo { margin: 0; display: flex; flex-direction: column; }
+    .hero-lado { max-width: 300px; padding-left: 24px; align-self: flex-start; }
+    .hero-lado p { margin: 0 0 32px; }
+    .hero-link { display: inline-flex; gap: 12px; }
+    .stats { display: grid; grid-template-columns: 1fr; margin-top: 64px; }
+    .stat { display: flex; align-items: center; justify-content: space-between; padding: 28px 24px; }
+    .hero + .cadastro { margin-top: 64px; }
+    .btn-destaque { display: inline-flex; align-items: center; gap: 8px; }
+    @media (min-width: 768px) {
+      .hero .container { padding-top: 96px; }
+      .hero-corpo { flex-direction: row; justify-content: space-between; align-items: flex-end; }
+      .hero-lado { align-self: flex-end; margin-bottom: 8px; }
+      .stats { grid-template-columns: repeat(3, 1fr); margin-top: 72px; }
+    }
+    /* CADASTRO */
+    .cadastro { scroll-margin-top: 80px; }
+    .cadastro-topo { padding: 40px 0; display: flex; flex-direction: column; gap: 24px; }
+    .cadastro-titulo { display: flex; align-items: flex-start; gap: 16px; }
+    .cadastro-titulo p { margin: 8px 0 0; }
+    .btn-mostrar { width: 100%; padding: 16px 20px; }
+    /* FORMULARIO */
+    .formulario { display: grid; gap: 16px; padding-bottom: 48px; grid-template-columns: 1fr; }
+    .campo { display: flex; flex-direction: column; gap: 6px; }
+    .campo input, .campo select { width: 100%; padding: 14px 16px; }
+    .erro { min-height: 14px; }
+    .form-acoes { display: flex; gap: 12px; flex-wrap: wrap; grid-column: 1 / -1; }
+    .btn-salvar { padding: 14px 24px; }
+    .btn-cancelar { padding: 14px 24px; }
+    /* CATALOGO */
+    .catalogo { scroll-margin-top: 72px; max-width: 1440px; margin: 0 auto; padding: 64px 20px; }
+    .catalogo-topo { display: flex; flex-direction: column; gap: 32px; margin-bottom: 40px; }
+    .catalogo-topo h2 { margin-top: 12px; }
+    .filtros { display: grid; gap: 12px; grid-template-columns: 1fr; }
+    .filtros input, .filtros select { width: 100%; padding: 14px 16px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .vazio { padding: 48px 0; }
+    /* GRID */
+    .grid-produtos { display: grid; gap: 40px 20px; grid-template-columns: 1fr; }
+    .produto { min-width: 0; padding-top: 16px; }
+    .produto-imagem { position: relative; aspect-ratio: 4 / 3; overflow: hidden; padding: 20px; }
+    .produto-imagem img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .produto-imagem .degrade { position: absolute; inset: 0; }
+    .produto-id { position: relative; z-index: 1; }
+    .desconto { position: absolute; right: 16px; top: 16px; z-index: 1; padding: 4px 8px; }
+    .produto-rodape { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+    .produto-info { padding-top: 20px; }
+    .categoria { margin: 0; }
+    .produto-nome { margin: 8px 0 0; min-height: 56px; }
+    .produto-linha { margin-top: 16px; display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 20px; }
+    .preco-antigo { margin: 0; }
+    .preco { margin: 0; }
+    .acoes { display: flex; gap: 8px; }
+    .btn-acao { padding: 8px 12px; }
+    /* FOOTER */
+    .footer .container { padding: 36px 20px; display: flex; flex-direction: column; gap: 24px; }
+    .footer p { margin: 0; }
+    /* RESPONSIVO */
+    @media (min-width: 640px) {
+      .grid-produtos, .filtros { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 768px) {
+      .container { padding: 0 40px; }
+      .catalogo { padding: 96px 40px; }
+      .nav { display: flex; }
+      .cadastro-topo { flex-direction: row; justify-content: space-between; align-items: center; padding: 56px 0; }
+      .btn-mostrar { width: auto; }
+      .formulario { grid-template-columns: repeat(2, 1fr); }
+      .footer .container { flex-direction: row; justify-content: space-between; align-items: center; padding: 36px 40px; }
+    }
+    @media (min-width: 1024px) {
+      .grid-produtos { grid-template-columns: repeat(3, 1fr); }
+      .catalogo-topo { flex-direction: row; justify-content: space-between; align-items: flex-end; }
+      .filtros { width: 560px; }
+      .formulario { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 1280px) {
+      .grid-produtos { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <button class="logo" id="btn-inicio" aria-label="Ir para o início">
+        <span class="logo-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg></span>
+        <span class="logo-texto">VESTE<br>CAMPUS</span>
+      </button>
+      <nav class="nav" aria-label="Navegação principal">
+        <button id="nav-inicio">Início</button>
+        <button id="nav-cadastro">Cadastro</button>
+        <button id="nav-catalogo">Catálogo</button>
+        <button class="btn-destaque" id="nav-novo"><span aria-hidden="true">+</span> Novo produto</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <span class="hero-v" aria-hidden="true">V</span>
+      <div class="container">
+        <div class="hero-etiqueta"><span class="hero-linha"></span>COLEÇÃO UNIVERSITÁRIA 2026</div>
+        <div class="hero-corpo">
+          <h1 class="hero-titulo">
+            <span>Seu</span>
+            <span>Curso.</span>
+            <span class="acento">Seu</span>
+            <span class="acento">Uniforme.</span>
+          </h1>
+          <div class="hero-lado">
+            <p>Uma curadoria feita para quem carrega o campus para além da sala de aula. Cadastre, organize e encontre cada peça da coleção.</p>
+            <a href="#catalogo" class="hero-link" id="link-explorar">Explorar catálogo <span aria-hidden="true">&darr;</span></a>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="stat-rotulo">Total cadastrado</span><span class="stat-valor" id="stat-total">03</span></div>
+          <div class="stat"><span class="stat-rotulo">Exibidos agora</span><span class="stat-valor" id="stat-exibidos">03</span></div>
+          <div class="stat"><span class="stat-rotulo">Com desconto</span><span class="stat-valor" id="stat-desconto">03</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CADASTRO -->
+    <section id="cadastro" class="cadastro">
+      <div class="container">
+        <div class="cadastro-topo">
+          <div class="cadastro-titulo">
+            <span class="etiqueta">01 / CADASTRO</span>
+            <div>
+              <h2 class="titulo">Gerenciar coleção</h2>
+              <p>Inclua uma nova peça no catálogo.</p>
+            </div>
+          </div>
+          <button class="btn-mostrar" id="btn-toggle-form">Mostrar formulário</button>
+        </div>
+
+        <!-- Formulário começa escondido pela classe "oculto" -->
+        <form id="form-produto" class="formulario oculto" novalidate>
+          <input type="hidden" id="produto-id">
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" placeholder="Ex.: Camiseta Atlética 97" required>
+            <span class="erro" data-erro-para="nome"></span>
+          </div>
+          <div class="campo">
+            <label for="categoria">Categoria</label>
+            <select id="categoria" required>
+              <option value="">Selecione...</option>
+              <option value="Camisetas">Camisetas</option>
+              <option value="Moletons">Moletons</option>
+              <option value="Acessorios">Acessórios</option>
+            </select>
+            <span class="erro" data-erro-para="categoria"></span>
+          </div>
+          <div class="campo">
+            <label for="preco">Preço (R$)</label>
+            <input type="number" id="preco" step="0.01" min="0" required>
+            <span class="erro" data-erro-para="preco"></span>
+          </div>
+          <div class="campo">
+            <label for="desconto">Desconto (%)</label>
+            <input type="number" id="desconto" min="0" max="100" value="0">
+          </div>
+          <div class="campo">
+            <label for="tamanhos">Tamanhos</label>
+            <input type="text" id="tamanhos" placeholder="Ex.: P ao GG">
+          </div>
+          <div class="campo">
+            <label for="imagem">URL da imagem</label>
+            <input type="url" id="imagem" placeholder="https://...">
+          </div>
+          <div class="campo">
+            <label for="credito">Crédito da foto</label>
+            <input type="text" id="credito" placeholder="Nome do fotógrafo">
+          </div>
+          <div class="form-acoes">
+            <button type="submit" class="btn-salvar" id="btn-salvar">Salvar produto</button>
+            <button type="button" class="btn-cancelar" id="btn-cancelar">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="catalogo" class="catalogo">
+      <div class="catalogo-topo">
+        <div>
+          <span class="etiqueta">02 / CATÁLOGO</span>
+          <h2 class="titulo">Peças em curso</h2>
+        </div>
+        <div class="filtros">
+          <label>
+            <span class="sr-only">Buscar pelo nome</span>
+            <input id="busca" type="text" placeholder="Buscar pelo nome...">
+          </label>
+          <label>
+            <span class="sr-only">Filtrar por categoria</span>
+            <select id="filtro-categoria">
+              <option value="">Todas as categorias</option>
+              <option value="Camisetas">Camisetas</option>
+              <option value="Moletons">Moletons</option>
+              <option value="Acessorios">Acessórios</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="grid-produtos" class="grid-produtos">
+        <article class="produto" data-id="001">
+          <div class="produto-imagem">
+            <img src="" alt="Camiseta Atlética 97, categoria Camisetas" loading="lazy">
+            <div class="degrade"></div>
+            <span class="produto-id">ID-001</span>
+            <span class="desconto">10%</span>
+            <div class="produto-rodape">
+              <span class="tamanhos">P ao GG</span>
+              <span class="credito">Foto: Ian Dooley</span>
+            </div>
+          </div>
+          <div class="produto-info">
+            <p class="categoria">Camisetas</p>
+            <h3 class="produto-nome">Camiseta Atlética 97</h3>
+            <div class="produto-linha">
+              <div>
+                <p class="preco-antigo">R$ 79,90</p>
+                <p class="preco">R$ 71,91</p>
+              </div>
+              <div class="acoes">
+                <button class="btn-acao btn-editar" data-acao="editar" aria-label="Editar Camiseta Atlética 97">Editar</button>
+                <button class="btn-acao btn-excluir" data-acao="excluir" aria-label="Excluir Camiseta Atlética 97">Excluir</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="produto" data-id="004">
+          <div class="produto-imagem">
+            <img src="https://images.unsplash.com/photo-1600871149968-44ccafa3b32a?w=900&h=700&fit=crop&auto=format" alt="Camiseta Biblioteca, categoria Camisetas" loading="lazy">
+            <div class="degrade"></div>
+            <span class="produto-id">ID-004</span>
+            <span class="desconto">20%</span>
+            <div class="produto-rodape">
+              <span class="tamanhos">P ao GG</span>
+              <span class="credito">Foto: Michael DeMoya</span>
+            </div>
+          </div>
+          <div class="produto-info">
+            <p class="categoria">Camisetas</p>
+            <h3 class="produto-nome">Camiseta Biblioteca</h3>
+            <div class="produto-linha">
+              <div>
+                <p class="preco-antigo">R$ 89,90</p>
+                <p class="preco">R$ 71,92</p>
+              </div>
+              <div class="acoes">
+                <button class="btn-acao btn-editar" data-acao="editar" aria-label="Editar Camiseta Biblioteca">Editar</button>
+                <button class="btn-acao btn-excluir" data-acao="excluir" aria-label="Excluir Camiseta Biblioteca">Excluir</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="produto" data-id="002">
+          <div class="produto-imagem">
+            <img src="" alt="Moletom Arquibancada, categoria Moletons" loading="lazy">
+            <div class="degrade"></div>
+            <span class="produto-id">ID-002</span>
+            <span class="desconto">15%</span>
+            <div class="produto-rodape">
+              <span class="tamanhos">M ao XGG</span>
+              <span class="credito">Foto: Rico Cori</span>
+            </div>
+          </div>
+          <div class="produto-info">
+            <p class="categoria">Moletons</p>
+            <h3 class="produto-nome">Moletom Arquibancada</h3>
+            <div class="produto-linha">
+              <div>
+                <p class="preco-antigo">R$ 189,90</p>
+                <p class="preco">R$ 161,42</p>
+              </div>
+              <div class="acoes">
+                <button class="btn-acao btn-editar" data-acao="editar" aria-label="Editar Moletom Arquibancada">Editar</button>
+                <button class="btn-acao btn-excluir" data-acao="excluir" aria-label="Excluir Moletom Arquibancada">Excluir</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="msg-vazio" class="vazio oculto">Nenhuma peça encontrada.</p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="marca">LOJA VESTE CAMPUS</div>
+      <p>Projeto acadêmico • Catálogo sem persistência</p>
+      <p>Desenvolvido por <strong>Integrante 01 + Integrante 02</strong></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
