@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,10 @@
   <meta name="robots" content="noindex, nofollow">
   <meta property="og:title" content="Trabalho Final de frontEnd">
   <meta property="og:description" content="Manage and browse a clothing store catalog with add, edit, delete features.">
+
+  <!-- Bootstrap 5 CSS aplicado somente até o Hero -->
+    <link rel="stylesheet" href="./bootstrap-5.3.9/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
   <style>
     /* ESTRUTURAL: so layout (display, grid, flex, posicao, tamanhos, espacamentos, responsivo) */
     * { box-sizing: border-box; }
@@ -19,34 +23,166 @@
     .oculto { display: none !important; }
     .container { max-width: 1440px; margin: 0 auto; padding: 0 20px; }
     .titulo { margin: 0; }
-    /* HEADER */
-    .header { position: sticky; top: 0; z-index: 40; }
-    .header .container { height: 72px; display: flex; align-items: center; justify-content: space-between; }
-    .logo { display: flex; align-items: center; gap: 12px; }
-    .logo-icone { width: 36px; height: 36px; display: grid; place-items: center; }
-    .nav { display: none; align-items: center; gap: 32px; }
-    .nav .btn-destaque { padding: 10px 16px; }
-    /* HERO */
-    .hero { position: relative; overflow: hidden; scroll-margin-top: 72px; }
-    .hero .container { position: relative; z-index: 1; padding-top: 56px; }
-    .hero-v { position: absolute; right: -2%; top: 5%; }
-    .hero-etiqueta { display: flex; align-items: center; gap: 16px; }
-    .hero-linha { width: 56px; height: 1px; }
-    .hero-corpo { display: flex; flex-direction: column; gap: 40px; margin-top: 32px; }
-    .hero-titulo { margin: 0; display: flex; flex-direction: column; }
-    .hero-lado { max-width: 300px; padding-left: 24px; align-self: flex-start; }
-    .hero-lado p { margin: 0 0 32px; }
-    .hero-link { display: inline-flex; gap: 12px; }
-    .stats { display: grid; grid-template-columns: 1fr; margin-top: 64px; }
-    .stat { display: flex; align-items: center; justify-content: space-between; padding: 28px 24px; }
-    .hero + .cadastro { margin-top: 64px; }
-    .btn-destaque { display: inline-flex; align-items: center; gap: 8px; }
-    @media (min-width: 768px) {
-      .hero .container { padding-top: 96px; }
-      .hero-corpo { flex-direction: row; justify-content: space-between; align-items: flex-end; }
-      .hero-lado { align-self: flex-end; margin-bottom: 8px; }
-      .stats { grid-template-columns: repeat(3, 1fr); margin-top: 72px; }
+
+    /* PALETA FIEL À IMAGEM (sobrescreve variáveis do Bootstrap só no Header e Hero) */
+    .header,
+    #inicio {
+      --bs-body-bg: #0c0c0c;
+      --bs-dark-rgb: 12, 12, 12;
+      --bs-warning: #c5ff2a;
+      --bs-warning-rgb: 197, 255, 42;
+      --bs-light: #f4f4f2;
+      --bs-light-rgb: 244, 244, 242;
+      --bs-secondary-color: #7d7d7d;
+      --bs-border-color: #1f1f1f;
+      background-color: #0c0c0c;
+      color: #f4f4f2;
     }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid #1f1f1f;
+    }
+
+    .header-nav {
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+
+    .header-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .header-nav button {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      flex-shrink: 0;
+    }
+
+    .logo-icone {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      background-color: #c5ff2a;
+      color: #0c0c0c;
+    }
+
+    .btn-lime-bs {
+      --bs-btn-bg: #c5ff2a;
+      --bs-btn-border-color: #c5ff2a;
+      --bs-btn-color: #0c0c0c;
+      --bs-btn-hover-bg: #d4ff5c;
+      --bs-btn-hover-border-color: #d4ff5c;
+      --bs-btn-hover-color: #0c0c0c;
+      --bs-btn-active-bg: #b4ed1a;
+      --bs-btn-active-border-color: #b4ed1a;
+      --bs-btn-active-color: #0c0c0c;
+      border-radius: 2px;
+      font-size: 0.9rem;
+    }
+
+    .nav-link-custom {
+      color: #b8b8b8 !important;
+      font-size: 0.92rem;
+    }
+
+    .nav-link-custom:hover {
+      color: #f4f4f2 !important;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      scroll-margin-top: 72px;
+      border-bottom: 1px solid #1f1f1f;
+    }
+
+    .hero-v {
+      position: absolute;
+      right: 3%;
+      top: 4%;
+      font-size: clamp(15rem, 27vw, 24rem);
+      font-weight: 900;
+      line-height: 0.85;
+      color: #151515;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-etiqueta {
+      color: #c5ff2a;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+    }
+
+    .hero-linha {
+      width: 44px;
+      height: 1px;
+      background-color: #c5ff2a;
+    }
+
+    .hero-titulo {
+      font-size: clamp(3.3rem, 8.2vw, 6.8rem);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .hero-titulo .acento {
+      color: #c5ff2a;
+    }
+
+    .hero-lado {
+      max-width: 310px;
+      border-left: 1px solid #242424 !important;
+    }
+
+    .hero-lado p {
+      color: #858585;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .hero-link {
+      color: #f4f4f2;
+      font-size: 0.92rem;
+    }
+
+    .hero-link:hover {
+      color: #c5ff2a;
+    }
+
+    .stats-bar {
+      border-top: 1px solid #1f1f1f !important;
+    }
+
+    .stat-box {
+      border-color: #1f1f1f !important;
+    }
+
+    .stat-rotulo {
+      color: #6e6e6e;
+      letter-spacing: 0.14em;
+      font-size: 0.68rem;
+    }
+
+    .stat-valor {
+      font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1;
+      color: #f4f4f2;
+    }
+
+    .hero + .cadastro { margin-top: 64px; }
+
     /* CADASTRO */
     .cadastro { scroll-margin-top: 80px; }
     .cadastro-topo { padding: 40px 0; display: flex; flex-direction: column; gap: 24px; }
@@ -96,7 +232,6 @@
     @media (min-width: 768px) {
       .container { padding: 0 40px; }
       .catalogo { padding: 96px 40px; }
-      .nav { display: flex; }
       .cadastro-topo { flex-direction: row; justify-content: space-between; align-items: center; padding: 56px 0; }
       .btn-mostrar { width: auto; }
       .formulario { grid-template-columns: repeat(2, 1fr); }
@@ -113,48 +248,71 @@
     }
   </style>
 </head>
-<body>
-  <!-- HEADER -->
+<body class="bg-black">
+  <!-- HEADER (Bootstrap 5 responsivo com nav visível em todas as telas) -->
   <header class="header">
-    <div class="container">
-      <button class="logo" id="btn-inicio" aria-label="Ir para o início">
-        <span class="logo-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg></span>
-        <span class="logo-texto">VESTE<br>CAMPUS</span>
+    <div class="container d-flex align-items-center justify-content-between gap-2 py-2" style="min-height: 72px;">
+      <button class="logo btn p-0 border-0 d-flex align-items-center gap-2 gap-md-3 text-start text-light" id="btn-inicio" aria-label="Ir para o início">
+        <span class="logo-icone rounded-1">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg>
+        </span>
+        <span class="logo-texto fw-bold lh-1 small">VESTE<br>CAMPUS</span>
       </button>
-      <nav class="nav" aria-label="Navegação principal">
-        <button id="nav-inicio">Início</button>
-        <button id="nav-cadastro">Cadastro</button>
-        <button id="nav-catalogo">Catálogo</button>
-        <button class="btn-destaque" id="nav-novo"><span aria-hidden="true">+</span> Novo produto</button>
+      <nav class="d-none d-md-flex align-items-center gap-3" aria-label="Navegação principal" aria-label="Navegação principal">
+        <button class="btn btn-link nav-link-custom text-decoration-none p-0" id="nav-inicio">Início</button>
+        <button class="btn btn-link nav-link-custom text-decoration-none p-0" id="nav-cadastro">Cadastro</button>
+        <button class="btn btn-link nav-link-custom text-decoration-none p-0" id="nav-catalogo">Catálogo</button>
+        <button class="btn btn-lime-bs fw-semibold px-2 px-md-3 py-2 d-inline-flex align-items-center gap-1 gap-md-2" id="nav-novo">
+          <span aria-hidden="true">+</span> Novo produto
+        </button>
+  
       </nav>
+              <button type="button" class="d-md-none btn btn-dark" id="btn-tres" aria-label="Mais opções">
+  &#8942; <!-- ou &#8943; para três pontinhos horizontais -->
+</button>
     </div>
   </header>
 
   <main>
-    <!-- HERO -->
+    <!-- HERO (Bootstrap 5 ) -->
     <section id="inicio" class="hero">
       <span class="hero-v" aria-hidden="true">V</span>
-      <div class="container">
-        <div class="hero-etiqueta"><span class="hero-linha"></span>COLEÇÃO UNIVERSITÁRIA 2026</div>
-        <div class="hero-corpo">
-          <h1 class="hero-titulo">
+      <div class="container position-relative pt-5 pt-md-5" style="z-index: 1;">
+        <div class="hero-etiqueta d-flex align-items-center gap-3 text-uppercase fw-semibold">
+          <span class="hero-linha"></span>COLEÇÃO UNIVERSITÁRIA 2026
+        </div>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-4 mt-4">
+          <h1 class="hero-titulo titulo m-0 d-flex flex-column">
             <span>Seu</span>
             <span>Curso.</span>
             <span class="acento">Seu</span>
             <span class="acento">Uniforme.</span>
           </h1>
-          <div class="hero-lado">
-            <p>Uma curadoria feita para quem carrega o campus para além da sala de aula. Cadastre, organize e encontre cada peça da coleção.</p>
-            <a href="#catalogo" class="hero-link" id="link-explorar">Explorar catálogo <span aria-hidden="true">&darr;</span></a>
+          <div class="hero-lado ps-4 align-self-start align-self-md-end mb-md-2">
+            <p class="mb-4">Uma curadoria feita para quem carrega o campus para além da sala de aula. Cadastre, organize e encontre cada peça da coleção.</p>
+            <a href="#catalogo" class="hero-link text-decoration-none fw-semibold d-inline-flex align-items-center gap-2" id="link-explorar">
+              Explorar catálogo <span aria-hidden="true">&darr;</span>
+            </a>
           </div>
         </div>
-        <div class="stats">
-          <div class="stat"><span class="stat-rotulo">Total cadastrado</span><span class="stat-valor" id="stat-total">03</span></div>
-          <div class="stat"><span class="stat-rotulo">Exibidos agora</span><span class="stat-valor" id="stat-exibidos">03</span></div>
-          <div class="stat"><span class="stat-rotulo">Com desconto</span><span class="stat-valor" id="stat-desconto">03</span></div>
+        <div class="stats-bar row g-0 mt-5">
+          <div class="stat-box col-12 col-md-4 d-flex align-items-center justify-content-between p-4 border-bottom border-md-bottom-0 border-md-end">
+            <span class="stat-rotulo text-uppercase fw-semibold">Total cadastrado</span>
+            <span class="stat-valor" id="stat-total">03</span>
+          </div>
+          <div class="stat-box col-12 col-md-4 d-flex align-items-center justify-content-between p-4 border-bottom border-md-bottom-0 border-md-end">
+            <span class="stat-rotulo text-uppercase fw-semibold">Exibidos agora</span>
+            <span class="stat-valor" id="stat-exibidos">03</span>
+          </div>
+          <div class="stat-box col-12 col-md-4 d-flex align-items-center justify-content-between p-4">
+            <span class="stat-rotulo text-uppercase fw-semibold">Com desconto</span>
+            <span class="stat-valor" id="stat-desconto">03</span>
+          </div>
         </div>
       </div>
     </section>
+
+    <!--BOOTSTRAP ATÉ AQUI-->
 
     <!-- CADASTRO -->
     <section id="cadastro" class="cadastro">
@@ -244,7 +402,7 @@
       <div id="grid-produtos" class="grid-produtos">
         <article class="produto" data-id="001">
           <div class="produto-imagem">
-            <img src="" alt="Camiseta Atlética 97, categoria Camisetas" loading="lazy">
+            <img src="./img/images.jpeg" alt="Camiseta Atlética 97, categoria Camisetas" loading="lazy">
             <div class="degrade"></div>
             <span class="produto-id">ID-001</span>
             <span class="desconto">10%</span>
@@ -270,7 +428,7 @@
         </article>
         <article class="produto" data-id="004">
           <div class="produto-imagem">
-            <img src="https://images.unsplash.com/photo-1600871149968-44ccafa3b32a?w=900&h=700&fit=crop&auto=format" alt="Camiseta Biblioteca, categoria Camisetas" loading="lazy">
+            <img src="./img/tsi.jpeg" alt="Camiseta Biblioteca, categoria Camisetas" loading="lazy">
             <div class="degrade"></div>
             <span class="produto-id">ID-004</span>
             <span class="desconto">20%</span>
@@ -296,7 +454,7 @@
         </article>
         <article class="produto" data-id="002">
           <div class="produto-imagem">
-            <img src="" alt="Moletom Arquibancada, categoria Moletons" loading="lazy">
+            <img src="./img/mlt.jpeg" alt="Moletom Arquibancada, categoria Moletons" loading="lazy">
             <div class="degrade"></div>
             <span class="produto-id">ID-002</span>
             <span class="desconto">15%</span>
