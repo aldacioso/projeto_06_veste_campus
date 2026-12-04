@@ -10,485 +10,353 @@
   <meta property="og:title" content="Trabalho Final de frontEnd">
   <meta property="og:description" content="Manage and browse a clothing store catalog with add, edit, delete features.">
 
-  <!-- Bootstrap 5 CSS aplicado somente até o Hero -->
-    <link rel="stylesheet" href="./bootstrap-5.3.9/css/bootstrap.min.css">
-     <script src="arq.js" defer></script>
+  <link rel="stylesheet" href="./bootstrap-5.3.9/css/bootstrap.min.css">
+  <script src="arq.js" defer></script>
   <style>
-    /* ESTRUTURAL: so layout (display, grid, flex, posicao, tamanhos, espacamentos, responsivo) */
-    * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
-    body { overflow-x: hidden; }
-    img { display: block; max-width: 100%; }
-    /* CLASSE QUE ESCONDE ELEMENTOS (use classList.toggle('oculto')) */
-    .oculto { display: none !important; }
-    .container { max-width: 1440px; margin: 0 auto; padding: 0 20px; }
-    .titulo { margin: 0; }
+    /*NÂO MECHA NESSA PARTE POIS PODE QUEBRAR O MENU MOBILE!!!*/
+/* No <style> */
+.dropdown {
+  position: relative;
+}
 
-    /* PALETA FIEL À IMAGEM (sobrescreve variáveis do Bootstrap só no Header e Hero) */
-    .header,
-    #inicio {
-      --bs-body-bg: #0c0c0c;
-      --bs-dark-rgb: 12, 12, 12;
-      --bs-warning: #c5ff2a;
-      --bs-warning-rgb: 197, 255, 42;
-      --bs-light: #f4f4f2;
-      --bs-light-rgb: 244, 244, 242;
-      --bs-secondary-color: #7d7d7d;
-      --bs-border-color: #1f1f1f;
-      background-color: #0c0c0c;
-      color: #f4f4f2;
+#menu-mobile {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: auto;
+  margin-top: 4px;
+  z-index: 1050;
+}
+    /*------------------------------*/
+
+    .container,
+    .container-fluid {
+      max-width: 1680px;
     }
 
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      border-bottom: 1px solid #1f1f1f;
+    @media (min-width: 992px) {
+      .container {
+        padding-left: 36px;
+        padding-right: 36px;
+      }
     }
 
-    .header-nav {
-      overflow-x: auto;
-      scrollbar-width: none;
-      max-width: 100%;
-    }
-
-    .header-nav::-webkit-scrollbar {
-      display: none;
-    }
-
-    .header-nav button {
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .logo {
-      flex-shrink: 0;
-    }
-
-    .logo-icone {
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      background-color: #c5ff2a;
-      color: #0c0c0c;
-    }
-
-    .btn-lime-bs {
-      --bs-btn-bg: #c5ff2a;
-      --bs-btn-border-color: #c5ff2a;
-      --bs-btn-color: #0c0c0c;
-      --bs-btn-hover-bg: #d4ff5c;
-      --bs-btn-hover-border-color: #d4ff5c;
-      --bs-btn-hover-color: #0c0c0c;
-      --bs-btn-active-bg: #b4ed1a;
-      --bs-btn-active-border-color: #b4ed1a;
-      --bs-btn-active-color: #0c0c0c;
-      border-radius: 2px;
-      font-size: 0.9rem;
-    }
-
-    .nav-link-custom {
-      color: #b8b8b8 !important;
-      font-size: 0.92rem;
-    }
-
-    .nav-link-custom:hover {
-      color: #f4f4f2 !important;
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      scroll-margin-top: 72px;
-      border-bottom: 1px solid #1f1f1f;
-    }
-
-    .hero-v {
-      position: absolute;
-      right: 3%;
-      top: 4%;
-      font-size: clamp(15rem, 27vw, 24rem);
-      font-weight: 900;
-      line-height: 0.85;
-      color: #151515;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .hero-etiqueta {
-      color: #c5ff2a;
-      letter-spacing: 0.16em;
-      font-size: 0.72rem;
-    }
-
-    .hero-linha {
-      width: 44px;
-      height: 1px;
-      background-color: #c5ff2a;
-    }
-
-    .hero-titulo {
-      font-size: clamp(3.3rem, 8.2vw, 6.8rem);
-      font-weight: 900;
-      line-height: 0.92;
-      letter-spacing: -0.03em;
-      text-transform: uppercase;
-    }
-
-    .hero-titulo .acento {
-      color: #c5ff2a;
-    }
-
-    .hero-lado {
-      max-width: 310px;
-      border-left: 1px solid #242424 !important;
-    }
-
-    .hero-lado p {
-      color: #858585;
-      font-size: 0.92rem;
-      line-height: 1.55;
-    }
-
-    .hero-link {
-      color: #f4f4f2;
-      font-size: 0.92rem;
-    }
-
-    .hero-link:hover {
-      color: #c5ff2a;
-    }
-
-    .stats-bar {
-      border-top: 1px solid #1f1f1f !important;
-    }
-
-    .stat-box {
-      border-color: #1f1f1f !important;
-    }
-
-    .stat-rotulo {
-      color: #6e6e6e;
-      letter-spacing: 0.14em;
-      font-size: 0.68rem;
-    }
-
-    .stat-valor {
-      font-size: clamp(1.75rem, 2.8vw, 2.3rem);
-      font-weight: 800;
-      line-height: 1;
-      color: #f4f4f2;
-    }
-
-    .hero + .cadastro { margin-top: 64px; }
-
-    /* CADASTRO */
-    .cadastro { scroll-margin-top: 80px; }
-    .cadastro-topo { padding: 40px 0; display: flex; flex-direction: column; gap: 24px; }
-    .cadastro-titulo { display: flex; align-items: flex-start; gap: 16px; }
-    .cadastro-titulo p { margin: 8px 0 0; }
-    .btn-mostrar { width: 100%; padding: 16px 20px; }
-    /* FORMULARIO */
-    .formulario { display: grid; gap: 16px; padding-bottom: 48px; grid-template-columns: 1fr; }
-    .campo { display: flex; flex-direction: column; gap: 6px; }
-    .campo input, .campo select { width: 100%; padding: 14px 16px; }
-    .erro { min-height: 14px; }
-    .form-acoes { display: flex; gap: 12px; flex-wrap: wrap; grid-column: 1 / -1; }
-    .btn-salvar { padding: 14px 24px; }
-    .btn-cancelar { padding: 14px 24px; }
-    /* CATALOGO */
-    .catalogo { scroll-margin-top: 72px; max-width: 1440px; margin: 0 auto; padding: 64px 20px; }
-    .catalogo-topo { display: flex; flex-direction: column; gap: 32px; margin-bottom: 40px; }
-    .catalogo-topo h2 { margin-top: 12px; }
-    .filtros { display: grid; gap: 12px; grid-template-columns: 1fr; }
-    .filtros input, .filtros select { width: 100%; padding: 14px 16px; }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .vazio { padding: 48px 0; }
-    /* GRID */
-    .grid-produtos { display: grid; gap: 40px 20px; grid-template-columns: 1fr; }
-    .produto { min-width: 0; padding-top: 16px; }
-    .produto-imagem { position: relative; aspect-ratio: 4 / 3; overflow: hidden; padding: 20px; }
-    .produto-imagem img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .produto-imagem .degrade { position: absolute; inset: 0; }
-    .produto-id { position: relative; z-index: 1; }
-    .desconto { position: absolute; right: 16px; top: 16px; z-index: 1; padding: 4px 8px; }
-    .produto-rodape { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-    .produto-info { padding-top: 20px; }
-    .categoria { margin: 0; }
-    .produto-nome { margin: 8px 0 0; min-height: 56px; }
-    .produto-linha { margin-top: 16px; display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 20px; }
-    .preco-antigo { margin: 0; }
-    .preco { margin: 0; }
-    .acoes { display: flex; gap: 8px; }
-    .btn-acao { padding: 8px 12px; }
-    /* FOOTER */
-    .footer .container { padding: 36px 20px; display: flex; flex-direction: column; gap: 24px; }
-    .footer p { margin: 0; }
-    /* RESPONSIVO */
-    @media (min-width: 640px) {
-      .grid-produtos, .filtros { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 768px) {
-      .container { padding: 0 40px; }
-      .catalogo { padding: 96px 40px; }
-      .cadastro-topo { flex-direction: row; justify-content: space-between; align-items: center; padding: 56px 0; }
-      .btn-mostrar { width: auto; }
-      .formulario { grid-template-columns: repeat(2, 1fr); }
-      .footer .container { flex-direction: row; justify-content: space-between; align-items: center; padding: 36px 40px; }
-    }
-    @media (min-width: 1024px) {
-      .grid-produtos { grid-template-columns: repeat(3, 1fr); }
-      .catalogo-topo { flex-direction: row; justify-content: space-between; align-items: flex-end; }
-      .filtros { width: 560px; }
-      .formulario { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (min-width: 1280px) {
-      .grid-produtos { grid-template-columns: repeat(4, 1fr); }
+    .oculto {
+      display: none !important;
     }
   </style>
 </head>
-<body class="bg-black">
-  <!-- HEADER (Bootstrap 5 responsivo com nav visível em todas as telas) -->
-  <header class="header">
-    <div class="container d-flex align-items-center justify-content-between gap-2 py-2" style="min-height: 72px;">
-      <button class="logo btn p-0 border-0 d-flex align-items-center gap-2 gap-md-3 text-start text-light" id="btn-inicio" aria-label="Ir para o início">
-        <span class="logo-icone rounded-1">
+<body class="bg-black text-light" style="--bs-warning: #c5ff2a; --bs-warning-rgb: 197, 255, 42;">
+  <!-- HEADER -->
+  <header class="header sticky-top bg-black border-bottom border-secondary-subtle z-3">
+    <div class="container d-flex align-items-center justify-content-between gap-2 py-2">
+      <button class="logo btn p-0 border-0 d-flex align-items-center gap-2 gap-md-3 text-start text-light flex-shrink-0" id="btn-inicio" aria-label="Ir para o início">
+        <span class="bg-warning text-dark rounded-1 d-inline-flex align-items-center justify-content-center" style="width: 34px; height: 34px;">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 3 6l2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg>
         </span>
-        <span class="logo-texto fw-bold lh-1 small">VESTE<br>CAMPUS</span>
+        <span class="fw-bold lh-1 small">VESTE<br>CAMPUS</span>
       </button>
-      <nav class="d-none d-md-flex align-items-center gap-3" aria-label="Navegação principal" aria-label="Navegação principal">
-        <button class="btn btn-link nav-link-custom text-decoration-none p-0" id="nav-inicio">Início</button>
-        <button class="btn btn-link nav-link-custom text-decoration-none p-0" id="nav-cadastro">Cadastro</button>
-        <button class="btn btn-link nav-link-custom text-decoration-none p-0" id="nav-catalogo">Catálogo</button>
-        <button class="btn btn-lime-bs fw-semibold px-2 px-md-3 py-2 d-inline-flex align-items-center gap-1 gap-md-2" id="nav-novo">
+
+      <nav class="d-none d-md-flex align-items-center gap-3" aria-label="Navegação principal">
+        <button class="btn btn-link text-secondary-emphasis text-decoration-none p-0 small" id="nav-inicio">Início</button>
+        <button class="btn btn-link text-secondary-emphasis text-decoration-none p-0 small" id="nav-cadastro">Cadastro</button>
+        <button class="btn btn-link text-secondary-emphasis text-decoration-none p-0 small" id="nav-catalogo">Catálogo</button>
+        <button class="btn btn-warning  text-dark fw-semibold rounded-1 px-2 px-md-3 py-2 d-inline-flex align-items-center gap-1 gap-md-2 small" id="nav-novo";>
           <span aria-hidden="true">+</span> Novo produto
         </button>
-  
       </nav>
-              <button type="button" class="d-md-none btn btn-dark" id="btn-tres" aria-label="Mais opções">
-  &#8942; <!-- ou &#8943; para três pontinhos horizontais -->
-</button>
+
+      <div class="dropdown d-md-none">
+        <button
+          class="btn btn-dark"
+          type="button"
+          id="btn-tres"
+          data-bs-toggle="dropdown"
+          aria-expanded="false">
+          &#8942;
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end" id="menu-mobile">
+          <li>
+            <button class="dropdown-item" id="mobile-inicio">Início</button>
+          </li>
+          <li>
+            <button class="dropdown-item" id="mobile-cadastro">Cadastro</button>
+          </li>
+          <li>
+            <button class="dropdown-item" id="mobile-catalogo">Catálogo</button>
+          </li>
+          <li><hr class="dropdown-divider"></li>
+          <li>
+            <button class="dropdown-item fw-semibold"  id="mobile-novo">+ Novo produto</button>
+          </li>
+        </ul>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- HERO (Bootstrap 5 ) -->
-    <section id="inicio" class="hero">
-      <span class="hero-v" aria-hidden="true">V</span>
-      <div class="container position-relative pt-5 pt-md-5" style="z-index: 1;">
-        <div class="hero-etiqueta d-flex align-items-center gap-3 text-uppercase fw-semibold">
-          <span class="hero-linha"></span>COLEÇÃO UNIVERSITÁRIA 2026
+    <!-- HERO -->
+    <section id="inicio" class="hero position-relative overflow-hidden bg-black border-bottom border-secondary-subtle" style="scroll-margin-top: 72px;">
+      <span class="position-absolute fw-black lh-1 text-body-tertiary opacity-25 pe-none user-select-none" aria-hidden="true" style="right: 3%; top: 4%; font-size: clamp(15rem, 27vw, 24rem);">V</span>
+      <div class="container position-relative pt-5 z-1">
+        <div class="d-flex align-items-center gap-3 text-warning text-uppercase fw-semibold small" style="letter-spacing: 0.16em; font-size: 0.72rem;">
+          <span class="bg-warning d-inline-block" style="width: 44px; height: 1px;"></span>COLEÇÃO UNIVERSITÁRIA 2026
         </div>
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-4 mt-4">
-          <h1 class="hero-titulo titulo m-0 d-flex flex-column">
+          <h1 class="m-0 d-flex flex-column fw-black text-uppercase" style="font-size: clamp(3.3rem, 8.2vw, 6.8rem); line-height: 0.92; letter-spacing: -0.03em;">
             <span>Seu</span>
             <span>Curso.</span>
-            <span class="acento">Seu</span>
-            <span class="acento">Uniforme.</span>
+            <span class="text-warning">Seu</span>
+            <span class="text-warning">Uniforme.</span>
           </h1>
-          <div class="hero-lado ps-4 align-self-start align-self-md-end mb-md-2">
-            <p class="mb-4">Uma curadoria feita para quem carrega o campus para além da sala de aula. Cadastre, organize e encontre cada peça da coleção.</p>
-            <a href="#catalogo" class="hero-link text-decoration-none fw-semibold d-inline-flex align-items-center gap-2" id="link-explorar">
+          <div class="border-start border-secondary-subtle ps-4 align-self-start align-self-md-end mb-md-2" style="max-width: 310px;">
+            <p class="text-secondary small mb-4">Uma curadoria feita para quem carrega o campus para além da sala de aula. Cadastre, organize e encontre cada peça da coleção.</p>
+            <a href="#catalogo" class="link-light link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover fw-semibold small d-inline-flex align-items-center gap-2" id="link-explorar">
               Explorar catálogo <span aria-hidden="true">&darr;</span>
             </a>
           </div>
         </div>
-        <div class="stats-bar row g-0 mt-5">
-          <div class="stat-box col-12 col-md-4 d-flex align-items-center justify-content-between p-4 border-bottom border-md-bottom-0 border-md-end">
-            <span class="stat-rotulo text-uppercase fw-semibold">Total cadastrado</span>
-            <span class="stat-valor" id="stat-total">03</span>
+        <div class="row g-0 mt-5 border-top border-secondary-subtle">
+          <div class="col-12 col-md-4 d-flex align-items-center justify-content-between p-4 border-bottom border-md-bottom-0 border-md-end border-secondary-subtle">
+            <span class="text-secondary text-uppercase fw-semibold" style="letter-spacing: 0.14em; font-size: 0.68rem;">Total cadastrado</span>
+            <span class="fw-bold text-light lh-1" id="stat-total" style="font-size: clamp(1.75rem, 2.8vw, 2.3rem);">03</span>
           </div>
-          <div class="stat-box col-12 col-md-4 d-flex align-items-center justify-content-between p-4 border-bottom border-md-bottom-0 border-md-end">
-            <span class="stat-rotulo text-uppercase fw-semibold">Exibidos agora</span>
-            <span class="stat-valor" id="stat-exibidos">03</span>
+          <div class="col-12 col-md-4 d-flex align-items-center justify-content-between p-4 border-bottom border-md-bottom-0 border-md-end border-secondary-subtle">
+            <span class="text-secondary text-uppercase fw-semibold" style="letter-spacing: 0.14em; font-size: 0.68rem;">Exibidos agora</span>
+            <span class="fw-bold text-light lh-1" id="stat-exibidos" style="font-size: clamp(1.75rem, 2.8vw, 2.3rem);">03</span>
           </div>
-          <div class="stat-box col-12 col-md-4 d-flex align-items-center justify-content-between p-4">
-            <span class="stat-rotulo text-uppercase fw-semibold">Com desconto</span>
-            <span class="stat-valor" id="stat-desconto">03</span>
+          <div class="col-12 col-md-4 d-flex align-items-center justify-content-between p-4">
+            <span class="text-secondary text-uppercase fw-semibold" style="letter-spacing: 0.14em; font-size: 0.68rem;">Com desconto</span>
+            <span class="fw-bold text-light lh-1" id="stat-desconto" style="font-size: clamp(1.75rem, 2.8vw, 2.3rem);">03</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!--BOOTSTRAP ATÉ AQUI-->
-
     <!-- CADASTRO -->
-    <section id="cadastro" class="cadastro">
+    <section id="cadastro" class="cadastro py-5 border-bottom border-secondary-subtle" style="scroll-margin-top: 80px;">
       <div class="container">
-        <div class="cadastro-topo">
-          <div class="cadastro-titulo">
-            <span class="etiqueta">01 / CADASTRO</span>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+          <div class="d-flex align-items-start gap-3">
+            <span class="text-warning text-uppercase fw-bold pt-1" style="letter-spacing: 0.16em; font-size: 0.72rem;">01 / CADASTRO</span>
             <div>
-              <h2 class="titulo">Gerenciar coleção</h2>
-              <p>Inclua uma nova peça no catálogo.</p>
+              <h2 class="fw-black text-uppercase text-light m-0">Gerenciar coleção</h2>
+              <p class="text-secondary mt-1 mb-0">Inclua uma nova peça no catálogo.</p>
             </div>
           </div>
-          <button class="btn-mostrar" id="btn-toggle-form">Mostrar formulário</button>
+          <button type="button" class="btn btn-dark border-secondary text-light px-4 py-2" id="btn-toggle-form">
+            Mostrar formulário
+          </button>
         </div>
 
         <!-- Formulário começa escondido pela classe "oculto" -->
-        <form id="form-produto" class="formulario oculto" novalidate>
+        <form id="form-produto" class="oculto row g-3 pt-2" novalidate>
           <input type="hidden" id="produto-id">
-          <div class="campo">
-            <label for="nome">Nome</label>
-            <input type="text" id="nome" placeholder="Ex.: Camiseta Atlética 97" required>
-            <span class="erro" data-erro-para="nome"></span>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <label for="nome" class="form-label small text-uppercase text-secondary fw-semibold">Nome do produto</label>
+            <input type="text" class="form-control bg-dark border-secondary-subtle text-light rounded-1 py-2 px-3" id="nome" placeholder="Ex.: Camiseta Engenharia" required>
+            <span class="erro text-danger small d-block mt-1" data-erro-para="nome"></span>
           </div>
-          <div class="campo">
-            <label for="categoria">Categoria</label>
-            <select id="categoria" required>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <label for="categoria" class="form-label small text-uppercase text-secondary fw-semibold">Categoria</label>
+            <select class="form-select bg-dark border-secondary-subtle text-light rounded-1 py-2 px-3" id="categoria" required>
               <option value="">Selecione...</option>
               <option value="Camisetas">Camisetas</option>
               <option value="Moletons">Moletons</option>
               <option value="Acessorios">Acessórios</option>
             </select>
-            <span class="erro" data-erro-para="categoria"></span>
+            <span class="erro text-danger small d-block mt-1" data-erro-para="categoria"></span>
           </div>
-          <div class="campo">
-            <label for="preco">Preço (R$)</label>
-            <input type="number" id="preco" step="0.01" min="0" required>
-            <span class="erro" data-erro-para="preco"></span>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <label for="tamanhos" class="form-label small text-uppercase text-secondary fw-semibold">Tamanho / Grade</label>
+            <input type="text" class="form-control bg-dark border-secondary-subtle text-light rounded-1 py-2 px-3" id="tamanhos" placeholder="Ex.: P ao GG">
           </div>
-          <div class="campo">
-            <label for="desconto">Desconto (%)</label>
-            <input type="number" id="desconto" min="0" max="100" value="0">
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <label for="preco" class="form-label small text-uppercase text-secondary fw-semibold">Preço (R$)</label>
+            <input type="number" class="form-control bg-dark border-secondary-subtle text-light rounded-1 py-2 px-3" id="preco" step="0.01" min="0" placeholder="0,00" required>
+            <span class="erro text-danger small d-block mt-1" data-erro-para="preco"></span>
           </div>
-          <div class="campo">
-            <label for="tamanhos">Tamanhos</label>
-            <input type="text" id="tamanhos" placeholder="Ex.: P ao GG">
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <label for="desconto" class="form-label small text-uppercase text-secondary fw-semibold">Desconto (%)</label>
+            <input type="number" class="form-control bg-dark border-secondary-subtle text-light rounded-1 py-2 px-3" id="desconto" min="0" max="100" value="0">
           </div>
-          <div class="campo">
-            <label for="imagem">URL da imagem</label>
-            <input type="url" id="imagem" placeholder="https://...">
+
+          <div class="col-12 col-md-6 col-lg-4 d-flex flex-column justify-content-end">
+            <div class="d-flex gap-2 flex-wrap">
+              <button type="submit" class="btn btn-warning text-dark fw-semibold rounded-1 py-2 px-4 flex-grow-1" id="btn-salvar">
+                + Cadastrar produto
+              </button>
+              <button type="button" class="btn btn-outline-secondary rounded-1 py-2 px-3" id="btn-cancelar">
+                Cancelar
+              </button>
+            </div>
           </div>
-          <div class="campo">
-            <label for="credito">Crédito da foto</label>
-            <input type="text" id="credito" placeholder="Nome do fotógrafo">
+
+          <div class="col-12 col-md-6">
+            <label for="imagem" class="form-label small text-uppercase text-secondary fw-semibold">URL da imagem</label>
+            <input type="url" class="form-control bg-dark border-secondary-subtle text-light rounded-1 py-2 px-3" id="imagem" placeholder="https://...">
           </div>
-          <div class="form-acoes">
-            <button type="submit" class="btn-salvar" id="btn-salvar">Salvar produto</button>
-            <button type="button" class="btn-cancelar" id="btn-cancelar">Cancelar</button>
+
+          <div class="col-12 col-md-6">
+            <label for="credito" class="form-label small text-uppercase text-secondary fw-semibold">Crédito da foto</label>
+            <input type="text" class="form-control bg-dark border-secondary-subtle text-light rounded-1 py-2 px-3" id="credito" placeholder="Nome do fotógrafo">
           </div>
         </form>
       </div>
     </section>
 
     <!-- CATÁLOGO -->
-    <section id="catalogo" class="catalogo">
-      <div class="catalogo-topo">
-        <div>
-          <span class="etiqueta">02 / CATÁLOGO</span>
-          <h2 class="titulo">Peças em curso</h2>
+    <section id="catalogo" class="catalogo py-5" style="scroll-margin-top: 72px;">
+      <div class="container">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-4 mb-4">
+          <div>
+            <span class="text-warning text-uppercase fw-bold" style="letter-spacing: 0.16em; font-size: 0.72rem;">02 / CATÁLOGO</span>
+            <h2 class="fw-black text-uppercase text-light mt-2 mb-0">Peças em curso</h2>
+          </div>
+          <div class="row g-2 w-100" style="max-width: 560px;">
+            <div class="col-12 col-sm-6">
+              <label class="w-100 m-0">
+                <span class="visually-hidden">Buscar pelo nome</span>
+                <input id="busca" type="text" class="form-control bg-dark border-secondary-subtle text-light rounded-1 py-2 px-3" placeholder="Buscar pelo nome...">
+              </label>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="w-100 m-0">
+                <span class="visually-hidden">Filtrar por categoria</span>
+                <select id="filtro-categoria" class="form-select bg-dark border-secondary-subtle text-light rounded-1 py-2 px-3">
+                  <option value="">Todas as categorias</option>
+                  <option value="Camisetas">Camisetas</option>
+                  <option value="Moletons">Moletons</option>
+                  <option value="Acessorios">Acessórios</option>
+                </select>
+              </label>
+            </div>
+          </div>
         </div>
-        <div class="filtros">
-          <label>
-            <span class="sr-only">Buscar pelo nome</span>
-            <input id="busca" type="text" placeholder="Buscar pelo nome...">
-          </label>
-          <label>
-            <span class="sr-only">Filtrar por categoria</span>
-            <select id="filtro-categoria">
-              <option value="">Todas as categorias</option>
-              <option value="Camisetas">Camisetas</option>
-              <option value="Moletons">Moletons</option>
-              <option value="Acessorios">Acessórios</option>
-            </select>
-          </label>
-        </div>
-      </div>
 
-      <div id="grid-produtos" class="grid-produtos">
-        <article class="produto" data-id="001">
-          <div class="produto-imagem">
-            <img src="./img/images.jpeg" alt="Camiseta Atlética 97, categoria Camisetas" loading="lazy">
-            <div class="degrade"></div>
-            <span class="produto-id">ID-001</span>
-            <span class="desconto">10%</span>
-            <div class="produto-rodape">
-              <span class="tamanhos">P ao GG</span>
-              <span class="credito">Foto: Ian Dooley</span>
-            </div>
-          </div>
-          <div class="produto-info">
-            <p class="categoria">Camisetas</p>
-            <h3 class="produto-nome">Camiseta Atlética 97</h3>
-            <div class="produto-linha">
-              <div>
-                <p class="preco-antigo">R$ 79,90</p>
-                <p class="preco">R$ 71,91</p>
+        <div id="grid-produtos" class="row g-4">
+          <article class="col-12 col-sm-6 col-lg-4 col-xl-3 produto" data-id="001">
+            <div class="card bg-dark border-secondary-subtle rounded-1 h-100 overflow-hidden">
+              <div class="ratio ratio-4x3 position-relative overflow-hidden">
+                <img src="./img/images.jpeg" class="w-100 h-100 object-fit-cover" alt="Camiseta Atlética 97, categoria Camisetas" loading="lazy">
+                <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"></div>
+                <div class="position-absolute top-0 start-0 w-100 h-100 p-3 d-flex flex-column justify-content-between">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <span class="small fw-semibold text-light">ID-001</span>
+                    <span class="badge bg-warning text-dark fw-bold rounded-1">-10%</span>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-end gap-2 small text-light-emphasis">
+                    <span class="text-uppercase">P ao GG</span>
+                    <span>Foto: Ian Dooley</span>
+                  </div>
+                </div>
               </div>
-              <div class="acoes">
-                <button class="btn-acao btn-editar" data-acao="editar" aria-label="Editar Camiseta Atlética 97">Editar</button>
-                <button class="btn-acao btn-excluir" data-acao="excluir" aria-label="Excluir Camiseta Atlética 97">Excluir</button>
-              </div>
-            </div>
-          </div>
-        </article>
-        <article class="produto" data-id="004">
-          <div class="produto-imagem">
-            <img src="./img/tsi.jpeg" alt="Camiseta Biblioteca, categoria Camisetas" loading="lazy">
-            <div class="degrade"></div>
-            <span class="produto-id">ID-004</span>
-            <span class="desconto">20%</span>
-            <div class="produto-rodape">
-              <span class="tamanhos">P ao GG</span>
-              <span class="credito">Foto: Michael DeMoya</span>
-            </div>
-          </div>
-          <div class="produto-info">
-            <p class="categoria">Camisetas</p>
-            <h3 class="produto-nome">Camiseta Biblioteca</h3>
-            <div class="produto-linha">
-              <div>
-                <p class="preco-antigo">R$ 89,90</p>
-                <p class="preco">R$ 71,92</p>
-              </div>
-              <div class="acoes">
-                <button class="btn-acao btn-editar" data-acao="editar" aria-label="Editar Camiseta Biblioteca">Editar</button>
-                <button class="btn-acao btn-excluir" data-acao="excluir" aria-label="Excluir Camiseta Biblioteca">Excluir</button>
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <p class="small text-uppercase fw-semibold text-secondary mb-1">Camisetas</p>
+                  <h3 class="h5 fw-bold text-light mb-3">Camiseta Atlética 97</h3>
+                </div>
+                <div class="d-flex align-items-end justify-content-between pt-3 border-top border-secondary-subtle">
+                  <div>
+                    <p class="text-secondary text-decoration-line-through small m-0">R$ 79,90</p>
+                    <p class="fw-bold fs-5 text-light m-0">R$ 71,91</p>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-light btn-editar" data-acao="editar" aria-label="Editar Camiseta Atlética 97">Editar</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger btn-excluir" data-acao="excluir" aria-label="Excluir Camiseta Atlética 97">Excluir</button>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
-        <article class="produto" data-id="002">
-          <div class="produto-imagem">
-            <img src="./img/mlt.jpeg" alt="Moletom Arquibancada, categoria Moletons" loading="lazy">
-            <div class="degrade"></div>
-            <span class="produto-id">ID-002</span>
-            <span class="desconto">15%</span>
-            <div class="produto-rodape">
-              <span class="tamanhos">M ao XGG</span>
-              <span class="credito">Foto: Rico Cori</span>
-            </div>
-          </div>
-          <div class="produto-info">
-            <p class="categoria">Moletons</p>
-            <h3 class="produto-nome">Moletom Arquibancada</h3>
-            <div class="produto-linha">
-              <div>
-                <p class="preco-antigo">R$ 189,90</p>
-                <p class="preco">R$ 161,42</p>
+          </article>
+
+          <article class="col-12 col-sm-6 col-lg-4 col-xl-3 produto" data-id="004">
+            <div class="card bg-dark border-secondary-subtle rounded-1 h-100 overflow-hidden">
+              <div class="ratio ratio-4x3 position-relative overflow-hidden">
+                <img src="./img/tsi.jpeg" class="w-100 h-100 object-fit-cover" alt="Camiseta Biblioteca, categoria Camisetas" loading="lazy">
+                <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"></div>
+                <div class="position-absolute top-0 start-0 w-100 h-100 p-3 d-flex flex-column justify-content-between">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <span class="small fw-semibold text-light">ID-004</span>
+                    <span class="badge bg-warning text-dark fw-bold rounded-1">-20%</span>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-end gap-2 small text-light-emphasis">
+                    <span class="text-uppercase">P ao GG</span>
+                    <span>Foto: Michael DeMoya</span>
+                  </div>
+                </div>
               </div>
-              <div class="acoes">
-                <button class="btn-acao btn-editar" data-acao="editar" aria-label="Editar Moletom Arquibancada">Editar</button>
-                <button class="btn-acao btn-excluir" data-acao="excluir" aria-label="Excluir Moletom Arquibancada">Excluir</button>
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <p class="small text-uppercase fw-semibold text-secondary mb-1">Camisetas</p>
+                  <h3 class="h5 fw-bold text-light mb-3">Camiseta Biblioteca</h3>
+                </div>
+                <div class="d-flex align-items-end justify-content-between pt-3 border-top border-secondary-subtle">
+                  <div>
+                    <p class="text-secondary text-decoration-line-through small m-0">R$ 89,90</p>
+                    <p class="fw-bold fs-5 text-light m-0">R$ 71,92</p>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-light btn-editar" data-acao="editar" aria-label="Editar Camiseta Biblioteca">Editar</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger btn-excluir" data-acao="excluir" aria-label="Excluir Camiseta Biblioteca">Excluir</button>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
+
+          <article class="col-12 col-sm-6 col-lg-4 col-xl-3 produto" data-id="002">
+            <div class="card bg-dark border-secondary-subtle rounded-1 h-100 overflow-hidden">
+              <div class="ratio ratio-4x3 position-relative overflow-hidden">
+                <img src="./img/mlt.jpeg" class="w-100 h-100 object-fit-cover" alt="Moletom Arquibancada, categoria Moletons" loading="lazy">
+                <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"></div>
+                <div class="position-absolute top-0 start-0 w-100 h-100 p-3 d-flex flex-column justify-content-between">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <span class="small fw-semibold text-light">ID-002</span>
+                    <span class="badge bg-warning text-dark fw-bold rounded-1">-15%</span>
+                  </div>
+                  <div class="d-flex justify-content-between align-items-end gap-2 small text-light-emphasis">
+                    <span class="text-uppercase">M ao XGG</span>
+                    <span>Foto: Rico Cori</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                  <p class="small text-uppercase fw-semibold text-secondary mb-1">Moletons</p>
+                  <h3 class="h5 fw-bold text-light mb-3">Moletom Arquibancada</h3>
+                </div>
+                <div class="d-flex align-items-end justify-content-between pt-3 border-top border-secondary-subtle">
+                  <div>
+                    <p class="text-secondary text-decoration-line-through small m-0">R$ 189,90</p>
+                    <p class="fw-bold fs-5 text-light m-0">R$ 161,42</p>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-light btn-editar" data-acao="editar" aria-label="Editar Moletom Arquibancada">Editar</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger btn-excluir" data-acao="excluir" aria-label="Excluir Moletom Arquibancada">Excluir</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p id="msg-vazio" class="oculto text-center text-secondary py-5 m-0">Nenhuma peça encontrada.</p>
       </div>
-      <p id="msg-vazio" class="vazio oculto">Nenhuma peça encontrada.</p>
     </section>
   </main>
 
   <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="marca">LOJA VESTE CAMPUS</div>
-      <p>Projeto acadêmico • Catálogo sem persistência</p>
-      <p>Desenvolvido por <strong>Integrante 01 + Integrante 02</strong></p>
+  <footer class="border-top border-secondary-subtle py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div class="fw-bold text-light">LOJA VESTE CAMPUS</div>
+      <p class="text-secondary small m-0">Projeto acadêmico • Catálogo sem persistência</p>
+      <p class="text-secondary small m-0">Desenvolvido por <strong class="text-light">Wallace Dev + Aldacioso Dev</strong></p>
     </div>
   </footer>
 
