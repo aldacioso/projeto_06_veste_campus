@@ -1,15 +1,15 @@
 //Logica um mostrar formulario...
-
 const BotaoForm = document.querySelector("#btn-toggle-form");
 const formOculto = document.querySelector("#form-produto");
-BotaoForm.addEventListener("click", function(event){
-  if (formOculto.classList.contains("oculto")){
-    formOculto.classList.remove("oculto");
-    BotaoForm.textContent = "Formulario Aberto";
-  }else{
+
+BotaoForm.addEventListener("click", function () {
+  if (formOculto.classList.contains("oculto")) {
+    abrirFormulario();
+  } else {
     formOculto.classList.add("oculto");
-    BotaoForm.textContent = "Mostrar formulaario";
-  }})
+    BotaoForm.textContent = "Mostrar formulário";
+  }
+})
  ////////////////////////////////////////////////////////// 
 // Lógica de voltar ao inicio da página 
 const BtnInicio = document.querySelector("#nav-inicio");
@@ -47,21 +47,11 @@ if (BtnCadastro && Cadastro) {
 // lógica nav-novo produto
 const NavForm = document.querySelector("#nav-novo");
 
-if (NavForm && catalogo) {
-  NavForm.addEventListener("click", function () {
-    catalogo.scrollIntoView({ behavior: "smooth" });
-  });
-}
-
-NavForm.addEventListener("click", function(event){
- 
-  if (formOculto.classList.contains("oculto")){
-    formOculto.classList.remove("oculto");
-  BotaoForm.textContent = "Formulário Aberto";
-  }else{
-    formOculto.classList.add("oculto");
-    BotaoForm.textContent = "Mostrar formulário";
-  }})
+NavForm.addEventListener("click", function() {
+  limparFormulario();
+  abrirFormulario();
+  Cadastro.scrollIntoView({beahvior: "smooth"});
+});
 
 /////////////////////////////////////////////////////
 // Lógica de mostrar o menu ao click no btn-três pontinhos
@@ -109,22 +99,12 @@ if (BtnCadastroMobile && CadastroMobile) {
 
 const NavMobile = document.querySelector("#mobile-novo");
 
-if (NavMobile && catalogo) {
-  NavMobile.addEventListener("click", function () {
-    catalogo.scrollIntoView({ behavior: "smooth" });
-  });
-}
-
-NavMobile.addEventListener("click", function(event){
- 
-  if (formOculto.classList.contains("oculto")){
-    formOculto.classList.remove("oculto");
-  BotaoForm.textContent = "Formulario Aberto";
-  }else{
-    formOculto.classList.add("oculto");
-    BotaoForm.textContent = "Moastrar formulaario";
-  }})
-
+NavMobile.addEventListener("click", function(){
+  limparFormulario();
+  abrirFormulario();
+  Cadastro.scrollIntoView({beahvior: "smooth"});
+  menuMobile.classList.remove("show");
+})
 
   // Array com Informações sobre os produtos
 
@@ -361,5 +341,54 @@ formOculto.addEventListener("submit", function(event) {
 });
 
 document.querySelector("#btn-cancelar").addEventListener("click", limparFormulario);
+
+function abrirFormulario() {
+  formOculto.classList.remove("oculto");
+  BotaoForm.textContent = "Formulário Aberto";
+}
+
+function preencherFormulario(produto) {
+  limparFormulario(); // tira erros e dados antigos
+
+  document.querySelector("#produto-id").value = produto.id;
+  document.querySelector("#nome").value = produto.nome;
+  document.querySelector("#categoria").value = produto.categoria;
+  document.querySelector("#tamanhos").value = produto.tamanhos;
+  document.querySelector("#preco").value = produto.preco;
+  document.querySelector("#desconto").value = produto.desconto;
+  document.querySelector("#imagem").value = produto.imagem;
+  document.querySelector("#credito").value = produto.credito;
+
+  document.querySelector("#btn-salvar").textContent = "Salvar alterações";
+  abrirFormulario();
+  Cadastro.scrollIntoView({ behavior: "smooth" });
+}
+
+document.querySelector("#grid-produtos").addEventListener("click", function (event) {
+  const botao = event.target.closest("[data-acao]");
+  if (!botao) {
+    return;
+  }
+
+  const id = Number(botao.closest(".produto").dataset.id);
+  const indice = produtos.findIndex((p) => p.id === id);
+  const produto = produtos[indice];
+
+  if (botao.dataset.acao === "excluir") {
+    if (!confirm(`Excluir "${produto.nome}"?`)) {
+      return;
+    }
+    produtos.splice(indice, 1);
+
+    if (Number(document.querySelector("#produto-id").value) === id) {
+      limparFormulario();
+    }
+    renderizarQuadros();
+  }
+
+  if (botao.dataset.acao === "editar") {
+    preencherFormulario(produto);
+  }
+});
 
 renderizarQuadros();
