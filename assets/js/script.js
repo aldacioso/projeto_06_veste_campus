@@ -1,14 +1,14 @@
 //Logica um mostrar formulario...
 
-const BoataoForm = document.querySelector("#btn-toggle-form");
+const BotaoForm = document.querySelector("#btn-toggle-form");
 const formOculto = document.querySelector("#form-produto");
-BoataoForm.addEventListener("click", function(event){
+BotaoForm.addEventListener("click", function(event){
   if (formOculto.classList.contains("oculto")){
     formOculto.classList.remove("oculto");
-    BoataoForm.textContent = "Formulario Aberto";
+    BotaoForm.textContent = "Formulario Aberto";
   }else{
     formOculto.classList.add("oculto");
-    BoataoForm.textContent = "Moastrar formulaario";
+    BotaoForm.textContent = "Mostrar formulaario";
   }})
  ////////////////////////////////////////////////////////// 
 // Lógica de voltar ao inicio da página 
@@ -57,10 +57,10 @@ NavForm.addEventListener("click", function(event){
  
   if (formOculto.classList.contains("oculto")){
     formOculto.classList.remove("oculto");
-  BoataoForm.textContent = "Formulario Aberto";
+  BotaoForm.textContent = "Formulário Aberto";
   }else{
     formOculto.classList.add("oculto");
-    BoataoForm.textContent = "Moastrar formulaario";
+    BotaoForm.textContent = "Mostrar formulário";
   }})
 
 /////////////////////////////////////////////////////
@@ -119,8 +119,179 @@ NavMobile.addEventListener("click", function(event){
  
   if (formOculto.classList.contains("oculto")){
     formOculto.classList.remove("oculto");
-  BoataoForm.textContent = "Formulario Aberto";
+  BotaoForm.textContent = "Formulario Aberto";
   }else{
     formOculto.classList.add("oculto");
-    BoataoForm.textContent = "Moastrar formulaario";
+    BotaoForm.textContent = "Moastrar formulaario";
   }})
+
+const produtos = [
+  {
+    id: 1,
+    nome: "Camisa Atlética 97",
+    categoria: "Camisetas",
+    tamanhos: "P ao GG",
+    preco: 79.90,
+    desconto: 10,
+    imagem: "./assets/img/images.jpeg",
+    credito: "Ian Dooley"
+  },
+  {
+    id: 2,
+    nome: "Camiseta Biblioteca",
+    categoria: "Camisetas",
+    tamanhos: "P ao GG",
+    preco: 89.99,
+    desconto: 10,
+    imagem: "./assets/img/tsi.jpeg",
+    credito: "Michael DeMoya"
+  },
+  {
+    id: 3,
+    nome: "Moletom Arquibancada",
+    categoria: "Moletons",
+    tamanhos: "M ao XGG",
+    preco: 189.99,
+    desconto: 10,
+    imagem: "./assets/img/mlt.jpeg",
+    credito: "Rico Cori"
+  },
+  {
+    id: 4,
+    nome: "Camiseta Biblioteca",
+    categoria: "Camisetas",
+    tamanhos: "P ao GG",
+    preco: 89.99,
+    desconto: 10,
+    imagem: "./assets/img/tsi.jpeg",
+    credito: "Michael DeMoya"
+  }
+];
+
+let proximoId = 5
+
+function formatarPreco(valor) {
+  return valor.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+}
+
+function precoFinal(produto) {
+  return produto.preco - (produto.preco * produto.desconto / 100);
+}
+
+function criarElemento(tag, classes, texto) {
+  const elemento = document.createElement(tag);
+  if (classes) {
+    elemento.className = classes;
+  }
+  if (texto !== undefined) {
+    elemento.textContent = texto;
+  }
+  return elemento;
+}
+
+function criarBotao(texto, acao, classes, nomeProduto) {
+  const botao = criarElemento("button", classes, texto);
+  botao.type = "button";
+  botao.dataset.acao = acao;
+  botao.setAttribute("Aria-label", texto + " " + nomeProduto);
+  return botao;
+}
+
+function criarCard(produto) {
+  const temDesconto = produto.desconto > 0;
+  const article = criarElemento("article", "col-12 col-sm-6 col-lg-4 col-xl-3 produto");
+  article.dataset.id = produto.id;
+  const card = criarElemento("div", "card bg-dark border-secondary-subtle rounded-1 h-100 overflow-hidden");
+  const areaFoto = criarElemento("div", "ratio ratio-4x3 position-relative overflow-hidden");
+
+  if (produto.imagem) {
+    const img = criarElemento("img", "w-100 h-100 object-fit-cover");
+    img.src = produto.imagem;
+    img.alt = produto.nome + ", categoria " + produto.categoria;
+    img.loading = "lazy";
+    areaFoto.append(img);
+  }
+
+  const pelicula = criarElemento("div", "position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50");
+  const camadaTextos = criarElemento("div", "position-absolute top-0 start-0 w-100 h-100 p-3 d-flex flex-column justify-content-between");
+  const linhaTopo = criarElemento("div", "d-flex justify-content-between align-items-start");
+
+  linhaTopo.append(criarElemento("span", "small fw-semibold text-light", "ID-" + String(produto.id).padStart(3, "0")));
+
+  if (temDesconto) {
+    linhaTopo.append(criarElemento("span", "badge bg-warning text-dark fw-bold rounded-1", "-" + produto.desconto+"%"));
+  }
+
+  const linhaBase = criarElemento("div", "d-flex justify-content-between align-items-end gap-2 small text-light-emphasis");
+  linhaBase.append(criarElemento("span", "text-uppercase", produto.tamanhos));
+  if (produto.credito) {
+    linhaBase.append(criarElemento("span", "", "Foto: " + produto.credito));
+  }
+
+  camadaTextos.append(linhaTopo, linhaBase);
+  areaFoto.append(pelicula, camadaTextos);
+
+  const corpo = criarElemento("div", "card-body d-flex flex-column justify-content-between");
+
+  const titulos = criarElemento("div", "");
+  titulos.append(
+    criarElemento("p", "small text-uppercase fw-semibold text-secondary mb-1", produto.categoria),
+    criarElemento("h3", "h5 fw-bold text-light mb-3", produto.nome)
+  );
+
+  const rodape = criarElemento("div", "d-flex align-items-end justify-content-between pt-3 border-top border-secondary-subtle");
+
+  const precos = criarElemento("div", "");
+  if (temDesconto) {
+    precos.append(criarElemento("p", "text-secondary text-decoration-line-through small m-0", formatarPreco(produto.preco)));
+  }
+  precos.append(criarElemento("p", "fw-bold fs-5 text-light m-0", formatarPreco(precoFinal(produto))));
+
+  const botoes = criarElemento("div", "d-flex gap-2");
+  botoes.append(
+    criarBotao("Editar", "editar", "btn btn-sm btn-outline-light btn-editar", produto.nome),
+    criarBotao("Excluir", "excluir", "btn btn-sm btn-outline-danger btn-excluir", produto.nome)
+  );
+
+  rodape.append(precos, botoes);
+  corpo.append(titulos, rodape);
+
+  card.append(areaFoto, corpo);
+  article.append(card);
+  return article;
+}
+
+function renderizar() {
+  const grid = document.querySelector("#grid-produtos");
+  const msgVazio = document.querySelector("#msg-vazio");
+  const lista = produtos;
+
+  grid.replaceChildren();
+  lista.forEach((produto) => {
+    grid.append(criarCard(produto));
+  });
+
+  msgVazio.classList.toggle("oculto", lista.length > 0);
+
+  const comDesconto = produtos.filter((p) => p.desconto > 0).length;
+  document.querySelector("#stat-total").textContent = String(produtos.length).padStart(2, "0");
+  document.querySelector("#stat-exibidos").textContent = String(lista.length).padStart(2, "0");
+  document.querySelector("#stat-desconto").textContent = String(comDesconto).padStart(2, "0");
+}
+
+function lerFormulario() {
+  return {
+    nome: document.querySelector("#nome").value.trim(),
+    categoria: document.querySelector("#categoria").value.trim(),
+    tamanhos: document.querySelector("#tamanhos").value.trim(),
+    preco: document.querySelector("#preco").valueAsNumber,
+    desconto: document.querySelector("#desconto").valueAsNumber || 0,
+    imagem: document.querySelector("#imagem").value.trim(),
+    credito: document.querySelector("#credito").value.trim()
+  };
+}
+
+renderizar();
