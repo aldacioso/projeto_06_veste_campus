@@ -249,10 +249,24 @@ function criarCard(produto) {
     return article;
 }
 
+
+
+// Retorna só os produtos que passam na busca e no filtro de categoria
+function filtrarProdutos() {
+  const termo = document.querySelector("#busca").value.trim().toLowerCase();
+  const categoria = document.querySelector("#filtro-categoria").value;
+
+  return produtos.filter((p) => {
+    const combinaNome = p.nome.toLowerCase().includes(termo);
+    const combinaCategoria = categoria === "" || p.categoria === categoria;
+    return combinaNome && combinaCategoria;
+  });
+}
+
 function renderizarQuadros() {
   const grid = document.querySelector("#grid-produtos");
   const msgVazio = document.querySelector("#msg-vazio");
-  const lista = produtos;
+  const lista = filtrarProdutos(); // <-- antes era: const lista = produtos;
 
   grid.replaceChildren();
   lista.forEach((produto) => {
@@ -390,5 +404,11 @@ document.querySelector("#grid-produtos").addEventListener("click", function (eve
     preencherFormulario(produto);
   }
 });
+
+// Busca por nome: filtra enquanto digita
+document.querySelector("#busca").addEventListener("input", renderizarQuadros);
+
+// Filtro por categoria: filtra ao trocar a opção
+document.querySelector("#filtro-categoria").addEventListener("change", renderizarQuadros);
 
 renderizarQuadros();
