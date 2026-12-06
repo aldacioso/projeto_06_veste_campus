@@ -125,6 +125,9 @@ NavMobile.addEventListener("click", function(event){
     BotaoForm.textContent = "Moastrar formulaario";
   }})
 
+
+  // Array com Informações sobre os produtos
+
 const produtos = [
   {
     id: 1,
@@ -200,71 +203,73 @@ function criarBotao(texto, acao, classes, nomeProduto) {
   return botao;
 }
 
+// função para criar cards de produtos
+
 function criarCard(produto) {
-  const temDesconto = produto.desconto > 0;
-  const article = criarElemento("article", "col-12 col-sm-6 col-lg-4 col-xl-3 produto");
-  article.dataset.id = produto.id;
-  const card = criarElemento("div", "card bg-dark border-secondary-subtle rounded-1 h-100 overflow-hidden");
-  const areaFoto = criarElemento("div", "ratio ratio-4x3 position-relative overflow-hidden");
+    const temDesconto = produto.desconto > 0;
+    const article = criarElemento("article", "col-12 col-sm-6 col-lg-4 col-xl-3 produto");
+    article.dataset.id = produto.id;
+    const card = criarElemento("div", "card bg-dark border-secondary-subtle rounded-1 h-100 overflow-hidden");
+    const areaFoto = criarElemento("div", "ratio ratio-4x3 position-relative overflow-hidden");
 
-  if (produto.imagem) {
-    const img = criarElemento("img", "w-100 h-100 object-fit-cover");
-    img.src = produto.imagem;
-    img.alt = produto.nome + ", categoria " + produto.categoria;
-    img.loading = "lazy";
-    areaFoto.append(img);
-  }
+    if (produto.imagem) {
+      const img = criarElemento("img", "w-100 h-100 object-fit-cover");
+      img.src = produto.imagem;
+      img.alt = produto.nome + ", categoria " + produto.categoria;
+      img.loading = "lazy";
+      areaFoto.append(img);
+    }
 
-  const pelicula = criarElemento("div", "position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50");
-  const camadaTextos = criarElemento("div", "position-absolute top-0 start-0 w-100 h-100 p-3 d-flex flex-column justify-content-between");
-  const linhaTopo = criarElemento("div", "d-flex justify-content-between align-items-start");
+    const pelicula = criarElemento("div", "position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50");
+    const camadaTextos = criarElemento("div", "position-absolute top-0 start-0 w-100 h-100 p-3 d-flex flex-column justify-content-between");
+    const linhaTopo = criarElemento("div", "d-flex justify-content-between align-items-start");
 
-  linhaTopo.append(criarElemento("span", "small fw-semibold text-light", "ID-" + String(produto.id).padStart(3, "0")));
+    linhaTopo.append(criarElemento("span", "small fw-semibold text-light", "ID-" + String(produto.id).padStart(3, "0")));
 
-  if (temDesconto) {
-    linhaTopo.append(criarElemento("span", "badge bg-warning text-dark fw-bold rounded-1", "-" + produto.desconto+"%"));
-  }
+    if (temDesconto) {
+      linhaTopo.append(criarElemento("span", "badge bg-warning text-dark fw-bold rounded-1", "-" + produto.desconto+"%"));
+    }
 
-  const linhaBase = criarElemento("div", "d-flex justify-content-between align-items-end gap-2 small text-light-emphasis");
-  linhaBase.append(criarElemento("span", "text-uppercase", produto.tamanhos));
-  if (produto.credito) {
-    linhaBase.append(criarElemento("span", "", "Foto: " + produto.credito));
-  }
+    const linhaBase = criarElemento("div", "d-flex justify-content-between align-items-end gap-2 small text-light-emphasis");
+    linhaBase.append(criarElemento("span", "text-uppercase", produto.tamanhos));
+    if (produto.credito) {
+      linhaBase.append(criarElemento("span", "", "Foto: " + produto.credito));
+    }
 
-  camadaTextos.append(linhaTopo, linhaBase);
-  areaFoto.append(pelicula, camadaTextos);
+    camadaTextos.append(linhaTopo, linhaBase);
+    areaFoto.append(pelicula, camadaTextos);
 
-  const corpo = criarElemento("div", "card-body d-flex flex-column justify-content-between");
+    const corpo = criarElemento("div", "card-body d-flex flex-column justify-content-between");
 
-  const titulos = criarElemento("div", "");
-  titulos.append(
-    criarElemento("p", "small text-uppercase fw-semibold text-secondary mb-1", produto.categoria),
-    criarElemento("h3", "h5 fw-bold text-light mb-3", produto.nome)
-  );
+    const titulos = criarElemento("div", "");
+    titulos.append(
+      criarElemento("p", "small text-uppercase fw-semibold text-secondary mb-1", produto.categoria),
+      criarElemento("h3", "h5 fw-bold text-light mb-3", produto.nome)
+    );
 
-  const rodape = criarElemento("div", "d-flex align-items-end justify-content-between pt-3 border-top border-secondary-subtle");
+    const rodape = criarElemento("div", "d-flex align-items-end justify-content-between pt-3 border-top border-secondary-subtle");
 
-  const precos = criarElemento("div", "");
-  if (temDesconto) {
-    precos.append(criarElemento("p", "text-secondary text-decoration-line-through small m-0", formatarPreco(produto.preco)));
-  }
-  precos.append(criarElemento("p", "fw-bold fs-5 text-light m-0", formatarPreco(precoFinal(produto))));
+    const precos = criarElemento("div", "");
+    if (temDesconto) {
+      precos.append(criarElemento("p", "text-secondary text-decoration-line-through small m-0", formatarPreco(produto.preco)));
+    }
+    precos.append(criarElemento("p", "fw-bold fs-5 text-light m-0", formatarPreco(precoFinal(produto))));
 
-  const botoes = criarElemento("div", "d-flex gap-2");
-  botoes.append(
-    criarBotao("Editar", "editar", "btn btn-sm btn-outline-light btn-editar", produto.nome),
-    criarBotao("Excluir", "excluir", "btn btn-sm btn-outline-danger btn-excluir", produto.nome)
-  );
+    const botoes = criarElemento("div", "d-flex gap-2");
+    botoes.append(
+      criarBotao("Editar", "editar", "btn btn-sm btn-outline-light btn-editar", produto.nome),
+      criarBotao("Excluir", "excluir", "btn btn-sm btn-outline-danger btn-excluir", produto.nome)
+    );
 
-  rodape.append(precos, botoes);
-  corpo.append(titulos, rodape);
+    rodape.append(precos, botoes);
+    corpo.append(titulos, rodape);
 
-  card.append(areaFoto, corpo);
-  article.append(card);
-  return article;
+    card.append(areaFoto, corpo);
+    article.append(card);
+    return article;
 }
 
-function renderizar() {
+function renderizarQuadros() {
   const grid = document.querySelector("#grid-produtos");
   const msgVazio = document.querySelector("#msg-vazio");
   const lista = produtos;
@@ -294,4 +299,67 @@ function lerFormulario() {
   };
 }
 
-renderizar();
+function mostrarErro(campo, mensagem) {
+  const span = document.querySelector(`[data-erro-para="${campo}"]`);
+  const input =  document.querySelector(`#${campo}`);
+  const temErro = mensagem !== "";
+
+  span.textContent = mensagem;
+  input.classList.toggle("is-invalid", temErro);
+  input.classList.toggle("border-danger", temErro);
+  input.classList.toggle("border-secondary-subtle", !temErro);
+}
+
+function validarDadosForm(dados) {
+  const nomeOk = dados.nome.length >= 3;
+  const categoriaOk = dados.categoria !== "";
+  const precoOk = dados.preco > 0;
+  const descontoOk = dados.desconto >= 0 && dados.desconto <= 100;
+
+  mostrarErro("nome", nomeOk ? "" : "Digite pelo menos 3 caracteres");
+  mostrarErro("categoria", categoriaOk ? "" : "Escolha uma categoria.");
+  mostrarErro("preco", precoOk ? "" : "Informe um preço maior que Zero");
+  mostrarErro("desconto", descontoOk ? "" : "O desconto deve ser entre 0 e 100");
+
+  return nomeOk && categoriaOk && precoOk && descontoOk;
+}
+
+function limparFormulario() {
+  formOculto.reset();
+  document.querySelector("#produto-id").value = "";
+  document.querySelector("#btn-salvar").textContent = "+ Cadastrar produto";
+
+  mostrarErro("nome", "");
+  mostrarErro("categoria", "");
+  mostrarErro("preco", "");
+  mostrarErro("desconto", "");
+}
+
+formOculto.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const dados = lerFormulario();
+
+  if (!validarDadosForm(dados)) {
+    return;
+  }
+
+  const idEmEdicao = document.querySelector("#produto-id").value;
+
+  if (idEmEdicao === "") {
+    dados.id = proximoId;
+    proximoId++;
+    produtos.push(dados);
+  }
+  else {
+    dados.id = Number(idEmEdicao);
+    const indice = produtos.findIndex((p) => p.id === dados.id);
+    produtos[indice] = dados;
+  }
+  limparFormulario();
+  renderizarQuadros();
+});
+
+document.querySelector("#btn-cancelar").addEventListener("click", limparFormulario);
+
+renderizarQuadros();
