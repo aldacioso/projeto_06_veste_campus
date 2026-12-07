@@ -134,16 +134,6 @@ Os cards são criados com `createElement` e `textContent` (e não com `innerHTML
 - Layout em grid responsivo: 1 coluna (mobile), 2 (sm), 3 (lg) e 4 (xl).
 - Menu de navegação adaptado para telas pequenas.
 
-## ⚠️ Limitações conhecidas e melhorias futuras
-
-- **Sem persistência**: os dados ficam apenas na memória; ao recarregar a página, as alterações se perdem. *Melhoria sugerida: `localStorage`.*
-- **Imagem por URL**: não há upload de arquivos.
-- Os produtos de exemplo incluem um item duplicado ("Camiseta Biblioteca", ids 2 e 4).
-- Pequenos ajustes pendentes no `script.js`:
-  - `beahvior` → `behavior` nas chamadas de `scrollIntoView` dos botões "Novo produto" (a rolagem suave não é aplicada por causa do erro de digitação).
-  - O botão **Cadastro** do menu mobile busca `.cadastro` (classe) em vez de `#cadastro` (id).
-  - Os botões mobile "Catálogo" e "Cadastro" não fecham o menu após o clique.
-- Ideias futuras: ordenação por preço, paginação, carrinho de compras e integração com API.
 
 ## 📸 Créditos
 
