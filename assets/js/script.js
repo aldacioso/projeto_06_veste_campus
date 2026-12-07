@@ -141,12 +141,12 @@ const produtos = [
   },
   {
     id: 4,
-    nome: "Camiseta Biblioteca",
-    categoria: "Camisetas",
+    nome: "Moletom Arquibancada",
+    categoria: "Moletons",
     tamanhos: "P ao GG",
-    preco: 89.99,
+    preco: 189.99,
     desconto: 10,
-    imagem: "./assets/img/tsi.jpeg",
+    imagem: "./assets/img/moletom.jpeg",
     credito: "Michael DeMoya"
   }
 ];
