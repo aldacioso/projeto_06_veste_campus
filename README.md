@@ -141,5 +141,8 @@ Os cards são criados com `createElement` e `textContent` (e não com `innerHTML
 - Framework CSS: [Bootstrap](https://getbootstrap.com/).
 
 ---
+## Link do projeto:
+    https://aldacioso.github.io/projeto_06_veste_campus/
+---
 
 Desenvolvido como **Trabalho Final de Front-End**. 🎓
